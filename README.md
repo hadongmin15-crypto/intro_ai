@@ -49,7 +49,7 @@
 
 **`ex2_covariance_sample.py`** — 표본공분산. 데이터 4개(x1, x2)에서 평균을 뺀 뒤, `n-1`로 나눈다(`ddof=1`).
 
-## per## perceptron (12주차)
+## perceptron (12주차)
 
 **`iris_perceptron.py`** — 붓꽃 Setosa·Versicolor 50개(각 25개)를 퍼셉트론으로 분류한다.
 
