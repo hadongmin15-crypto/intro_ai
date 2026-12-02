@@ -10,6 +10,7 @@
 | [`naive-bayes/`](naive-bayes) | 5주차 | 나이브 베이즈 | 꽃받침 길이 하나로 Setosa / Versicolor 판별 (MATLAB, Python) |
 | [`evaluation/`](evaluation) | 9주차 | 성능평가 | 혼동행렬로 정확도·민감도·F1 등 7개 지표 계산 |
 | [`covariance/`](covariance) | 11주차 | 공분산 행렬 | 평균 제거 후 행렬 곱으로 공분산 행렬을 직접 구하고 NumPy와 검산 (모공분산·표본공분산) |
+| [`perceptron/`](perceptron) | 12주차 | 퍼셉트론 | 붓꽃 50개(Setosa·Versicolor 각 25개)로 퍼셉트론 학습 |
 | [`data/`](data) | — | — | 실습용 데이터셋 |
 
 ## knn (3~4주차)
@@ -48,6 +49,12 @@
 
 **`ex2_covariance_sample.py`** — 표본공분산. 데이터 4개(x1, x2)에서 평균을 뺀 뒤, `n-1`로 나눈다(`ddof=1`).
 
+## perceptron (12주차)
+
+**`iris_perceptron.py`** — 붓꽃 Setosa·Versicolor 50개(각 25개)를 퍼셉트론으로 분류한다.
+
+가중합 s = w·x + b 를 계단 함수로 −1 / +1 로 바꾸고, 틀린 샘플에서만 w, b 를 고치는 퍼셉트론 학습 규칙으로 학습한다. 특징 4개, 꽃잎 2개, 꽃받침 2개 세 경우를 각각 학습해 수렴 에폭과 정확도를 비교하고, 학습된 모델로 새 꽃 3개를 판정한다. 표준 라이브러리만 쓴다.
+
 ## data
 
 | 파일 | 내용 |
@@ -73,4 +80,5 @@ jupyter notebook naive-bayes/iris_nb.ipynb
 python3 evaluation/binary_eval.py
 python3 covariance/ex1_covariance_population.py
 python3 covariance/ex2_covariance_sample.py
+python3 perceptron/iris_perceptron.py
 ```
