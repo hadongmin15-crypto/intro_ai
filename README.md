@@ -11,6 +11,7 @@
 | [`evaluation/`](evaluation) | 9주차 | 성능평가 | 혼동행렬로 정확도·민감도·F1 등 7개 지표 계산 |
 | [`covariance/`](covariance) | 11주차 | 공분산 행렬 | 평균 제거 후 행렬 곱으로 공분산 행렬을 직접 구하고 NumPy와 검산 (모공분산·표본공분산) |
 | [`perceptron/`](perceptron) | 12주차 | 퍼셉트론 | 붓꽃 50개를 퍼셉트론으로 분류하고 사용하는 특징에 따라 비교 |
+| [`chain-rule/`](chain-rule) | 13주차 | 연쇄법칙 | 계산 그래프의 순전파·역전파로 각 입력의 기울기를 구하고 수치 미분으로 검산 |
 | [`data/`](data) | — | — | 실습용 데이터셋 |
 
 ## knn (3~4주차)
@@ -55,6 +56,14 @@
 
 가중합 `s = w·x + b`가 0 이상이면 Versicolor(+1), 아니면 Setosa(-1)로 판정한다. 틀린 샘플이 나올 때만 w와 b를 고치고, 한 에폭 동안 전부 맞히면 학습을 멈춘다. 특징 4개 / 꽃잎 2개 / 꽃받침 2개로 나눠 각각 몇 에폭 만에 수렴하는지 보고, 마지막에 학습된 모델로 새 꽃 3개를 판정한다.
 
+## chain-rule (13주차)
+
+계산 그래프를 순전파(forward)로 계산한 뒤, 출력에서 1을 들고 거꾸로 내려오며(backward) 각 입력의 기울기를 구한다. 덧셈 노드는 들어온 기울기를 양쪽에 그대로 넘기고, 곱셈 노드는 상대편 입력을 곱해 돌려보낸다. 표준 라이브러리만 쓴다.
+
+**`ex1_computation_graph.py`** — `f = w^T x + b` (벡터). Dot·Add 노드로 순전파·역전파를 돌려 ∂f/∂w, ∂f/∂x, ∂f/∂b를 구하고, 수치 미분으로 검산한다.
+
+**`ex2_chain_rule_numeric.py`** — `f = w·x + b`를 수치 예제(w=-2, x=5, b=3)로 따라간다. Mul·Add 노드로 역전파한 뒤, 입력을 1씩 움직여 f의 실제 변화량과 기울기가 맞는지 표로 확인한다.
+
 ## data
 
 | 파일 | 내용 |
@@ -81,4 +90,6 @@ python3 evaluation/binary_eval.py
 python3 covariance/ex1_covariance_population.py
 python3 covariance/ex2_covariance_sample.py
 python3 perceptron/iris_perceptron.py
+python3 chain-rule/ex1_computation_graph.py
+python3 chain-rule/ex2_chain_rule_numeric.py
 ```
